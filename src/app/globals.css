@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+:root {
+    --background: #f9fafb;
+    --foreground: #171717;
+}
+
+@theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-inter: var(--font-geist-sans);
+}
+
+/* @media (prefers-color-scheme: dark) {
+    :root {
+        --background: #0a0a0a;
+        --foreground: #ededed;
+    }
+} */
+
+body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter);
+}
+
+.operations-history > *:nth-child(odd) {
+    background-color: #f3f4f6;
+}
+.operations-history > * {
+    background-color: #f9fafb;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    /* display: none; <- Crashes Chrome on hover */
+    -webkit-appearance: none;
+    margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+input[type="number"] {
+    -moz-appearance: textfield; /* Firefox */
+}
